@@ -1,0 +1,18 @@
+/* শিখন ভল্ট · পারফরম্যান্স — ডিজাইন অপরিবর্তিত। এই ফাইল সবার শেষে লোড হয়। */
+
+/* ১) স্ক্রিনের বাইরের কার্ড রেন্ডার হয় না → লম্বা তালিকাতেও স্ক্রল হালকা */
+.c:not(.stack){content-visibility:auto;contain-intrinsic-size:auto 380px}
+
+/* ২) স্ক্রল চলাকালীন ব্যাকগ্রাউন্ডের অনন্ত অ্যানিমেশন থামে (ফিরে এলে আবার চলে) */
+html.scrolling .sc-orb i,html.scrolling .sc-beam i,html.scrolling .sc-stars,html.scrolling .logo{animation-play-state:paused}
+
+/* ৩) দুর্বল ফোনের জন্য "lite": ভারী ব্লার বন্ধ, রঙ ও আকার একই থাকে */
+html.lite *,html.lite *::before,html.lite *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.lite .tools,html.lite .tools.stuck,html.lite .vh,html.lite .vbar{background:color-mix(in srgb,var(--bg) 95%,transparent)}
+html.lite .tph span{background:var(--sheet)}
+html.lite .rdr{background:rgba(var(--card-rgb),.97)}
+html.lite .rds{background:rgba(10,9,8,.62)}
+html.lite .rcbk{background:rgba(10,9,8,.62)}
+html.lite .sheet-bd{background:rgba(0,0,0,.68)}
+html.lite .sc-noise{display:none}
+html.lite .st:after{filter:none;background:radial-gradient(circle,var(--c) 0,transparent 68%);opacity:.55}

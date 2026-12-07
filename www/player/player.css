@@ -1,0 +1,85 @@
+/* শিখন ভল্ট · পূর্ণ-স্ক্রিন কার্ড
+   কার্ড ট্যাপ করলে কার্ডের ভেতরের সবকিছু — মিডিয়া, ক্যাটাগরি, তারিখ, শিরোনাম, নোট, কাজে লাগাব / নোটবুক / আরও —
+   সাজানো একটি পূর্ণ পেজ হিসেবে খোলে। */
+.cf-ph{grid-column:1/-1}
+@keyframes cfIn{from{opacity:0;transform:translateY(26px) scale(.985)}to{opacity:1;transform:none}}
+
+.c.cfull{position:fixed!important;top:0;right:0;bottom:0;left:0;width:auto!important;height:auto!important;max-width:none;z-index:52;margin:0;
+  display:flex;flex-direction:column;gap:0;padding:0 0 calc(env(safe-area-inset-bottom,0px) + 130px);border-radius:0;border:0;
+  overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;transform:none!important;
+  background:radial-gradient(120% 46% at 50% 0%,rgba(var(--pri-rgb),.34),transparent 70%),radial-gradient(90% 40% at 100% 100%,rgba(212,163,91,.22),transparent 70%),linear-gradient(var(--bg),var(--bg))!important;
+  box-shadow:none;animation:cfIn .34s cubic-bezier(.2,.9,.3,1);-webkit-backdrop-filter:none;backdrop-filter:none}
+.c.cfull::before,.c.cfull::after{display:none}
+
+/* ওপরের বার */
+.cf-top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 10px;background:linear-gradient(180deg,var(--bg) 62%,transparent)}
+.cf-x{display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 16px 0 10px;border-radius:99px;border:1px solid var(--line);cursor:pointer;
+  font-family:var(--fl);font-weight:700;font-size:14.5px;color:var(--ink);background:rgba(var(--card-rgb),.78);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 10px 20px -12px rgba(0,0,0,.5)}
+.cf-x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.cf-x:active{transform:scale(.96)}
+.cf-pf{font-family:var(--fl);font-weight:700;font-size:12.5px;padding:6px 14px;border-radius:99px;color:#fff;
+  background:linear-gradient(145deg,#DBB479,#D6A965 60%,#D4A35B);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 18px -10px rgba(223,187,134,.9)}
+
+/* মিডিয়া */
+/* কার্ডের মতোই একই ৩ডি শ্যাডো ও গোল কোণ (glass.css-এর .fw থেকে আসে) — এখানে শুধু মার্জিন */
+.c.cfull .fw{margin:2px 14px 18px;min-height:0}
+.c.cfull .fr{width:100%;aspect-ratio:16/9;height:auto;min-height:0}
+.c.cfull .fr.on.v{width:min(100%,58vh);aspect-ratio:9/16}
+.c.cfull .fr.on.s{width:min(100%,70vh);aspect-ratio:1/1}
+.c.cfull .fr.on.a{aspect-ratio:auto!important;width:100%}
+.c.cfull .aud{padding:34px 18px 22px;gap:16px;border-radius:0}
+.c.cfull .aud .fc .fic{width:92px;height:92px;border-radius:28px}
+.c.cfull .aud .fc b{font-size:19px}
+.c.cfull .fr.cf-img{aspect-ratio:auto;width:100%}
+.cfi{position:relative;display:block;width:100%;padding:0;border:0;background:transparent;cursor:zoom-in}
+.cfi img{display:block;width:100%;max-height:62vh;object-fit:contain;background:#110F0C}
+.cfz{position:absolute;right:12px;bottom:12px;font-family:var(--fl);font-weight:700;font-size:12.5px;color:#fff;padding:6px 12px;border-radius:99px;background:rgba(27,24,19,.62)}
+
+/* ভেতরের লেখা ও বোতাম */
+.c.cfull .bd{padding:22px 18px 8px;gap:18px;animation:cfIn .45s .06s both cubic-bezier(.2,.9,.3,1)}
+.c.cfull .mt{flex-wrap:wrap;gap:8px}
+.c.cfull .ct{font-size:13.5px;padding:5px 14px}
+.c.cfull .pf{display:inline-block;font-family:var(--fl);font-weight:600;font-size:12.5px;padding:5px 12px;border-radius:99px;background:var(--field);border:1px solid var(--line)}
+.c.cfull .dt{font-size:12.5px}
+.c.cfull .ttl{font-size:23px;line-height:1.4;font-weight:800;letter-spacing:-.005em}
+.c.cfull .fm{padding:10px 14px;border-radius:14px;background:var(--field);border:1px solid var(--line)}
+.c.cfull .ntw{position:relative;padding:16px 16px 14px 18px;border-radius:20px;background:var(--field);border:1px solid var(--line);
+  box-shadow:inset 4px 0 0 rgba(var(--pri-rgb),.85),inset 0 1px 0 rgba(255,255,255,.18)}
+.c.cfull .ntw:before{content:"📌 আমার নোট";display:block;font-family:var(--fl);font-weight:700;font-size:12px;color:var(--pri);margin-bottom:6px;letter-spacing:.02em}
+.c.cfull .nt{display:block;-webkit-line-clamp:unset;overflow:visible;font-size:16.5px;line-height:1.8}
+.c.cfull .seg{gap:10px}
+.c.cfull .seg .s{min-height:58px;border-radius:18px}
+.c.cfull .np textarea{min-height:240px;font-size:16px}
+.c.cfull .pn{border-radius:22px;padding:16px;background:var(--field)}
+.c.cfull .mm .gh{min-height:50px}
+@media (min-width:820px){.c.cfull .fw,.c.cfull .bd{width:min(760px,100%);margin-left:auto;margin-right:auto}.c.cfull .fw{width:min(760px,calc(100% - 28px))}}
+
+@media (prefers-reduced-motion:reduce){.c.cfull,.c.cfull .bd{animation:none}}
+/* গ্রিডের perspective থাকলে fixed কার্ড স্ক্রিন না ধরে গ্রিডে আটকে যায় — খোলা অবস্থায় বন্ধ রাখা হয় */
+html.cf-open .grid,html.cf-open .wrap{perspective:none!important}
+/* শিরোনামে ট্যাপ করলে পুরো পেজ খোলে */
+.c:not(.cfull) .ttl[data-open]{cursor:pointer}
+.c:not(.cfull) .ttl[data-open]:active{opacity:.7}
+.c:not(.cfull) .ttl[data-open]:after{content:" ›";color:var(--pri);font-weight:800}
+
+/* নিচের ডক পূর্ণ-কার্ডের ওপরেও থাকে (ছবির জুম ভিউয়ার ও শিটের নিচে) */
+html.cf-open .gdock{z-index:54}
+
+/* পেজ লম্বা হলে (নোটবুক/আরও খুললে) ভিডিও-বক্স যেন কখনো চেপে ছোট না হয় — পেজ স্ক্রল হবে, ভিডিও নয় */
+.c.cfull>*{flex-shrink:0}
+.c.cfull .fw,.c.cfull .fr{flex-shrink:0;min-height:0;overflow:hidden}
+.c.cfull .fw{height:auto}
+
+/* ভিডিও স্থির: পুরো কার্ডই স্ক্রল করে; ওপরের বার ও ভিডিও sticky হয়ে জায়গায় থাকে, নিচের অংশ তার নিচ দিয়ে স্ক্রল করে */
+:root{--cf-th:calc(env(safe-area-inset-top,0px) + 58px)}
+html.cf-open .c.cfull .cf-top{position:sticky;top:0;z-index:7;height:var(--cf-th);box-sizing:border-box;flex:none;background:var(--bg)}
+html.cf-open .c.cfull{row-gap:0}
+html.cf-open .c.cfull .fw{position:sticky;top:calc(var(--cf-th) + 6px);z-index:6;flex:none;margin-bottom:0;
+  box-shadow:0 22px 40px -22px rgba(0,0,0,.9),0 0 0 1px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.14),0 0 0 12px var(--bg)}
+html.cf-open .c.cfull .fw{margin-left:0;margin-right:0;width:auto}
+html.cf-open .c.cfull .bd{margin-top:14px}
+html.cf-open .c.cfull .fr.on.v{width:min(100%,31vh)}
+html.cf-open .c.cfull .fr.on.s{width:min(100%,46vh)}
+html.cf-open .c.cfull .cfi img{max-height:46vh}
+html.cf-open .c.cfull{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 140px)}

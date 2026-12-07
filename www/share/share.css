@@ -1,0 +1,33 @@
+/* শেয়ার শিট (রিচ শিটের স্টাইল ব্যবহার করে) */
+#shs{z-index:9992}
+.shs-why{display:grid;gap:4px;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,#57472F,#D7AA67);color:#fff;margin:4px 0 6px}
+.shs-why b{font-size:15.5px}.shs-why span{font-size:13px;opacity:.9;line-height:1.55}
+.shs-hd{display:flex;align-items:center;justify-content:space-between;margin:14px 0 8px;font-size:14px}
+.shs-hd em{font-style:normal;color:var(--mut);margin-left:6px;font-weight:600}
+.shs-lk{border:0;background:none;color:var(--pri);font:inherit;font-weight:700;font-size:13.5px;padding:6px 8px;cursor:pointer}
+.shs-q{width:100%;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--field);color:var(--ink);font:inherit;font-size:15px;padding:0 13px;margin:8px 0}
+.shs-ls{max-height:32vh;overflow:auto;border:1px solid var(--line);border-radius:14px}
+.shs-it{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer}
+.shs-it:last-child{border-bottom:0}
+.shs-it input{width:20px;height:20px;accent-color:var(--pri);flex:none}
+.shs-it .k{flex:none;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--tint);color:var(--pri)}
+.shs-it .t{flex:1;min-width:0;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shs-em{padding:18px;text-align:center;color:var(--mut)}
+.shs-op{display:grid;gap:8px;margin-top:14px}
+.shs-tg{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--field);cursor:pointer}
+.shs-tg input{width:20px;height:20px;accent-color:var(--pri);margin-top:2px;flex:none}
+.shs-tg span{display:grid;gap:1px}.shs-tg b{font-size:14.5px}.shs-tg small{color:var(--mut);font-size:12.5px}
+.shs-sec{width:100%;margin-top:8px;height:44px}
+.rcpri[disabled],.shs-sec[disabled]{opacity:.5}
+
+.shs-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.shs-pv{position:fixed;inset:0;z-index:9996;background:var(--bg,#191612);display:flex;flex-direction:column}
+.shs-pv[hidden]{display:none}
+.shs-pb{display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:var(--card);color:var(--ink);border-bottom:1px solid var(--line);font-size:14.5px}
+.shs-pb button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--field);color:var(--ink);cursor:pointer}
+.shs-pv iframe{flex:1;width:100%;border:0;background:#fff}
+
+/* Glass থিমের সাথে মানানসই */
+.shs-why{background:linear-gradient(145deg,#E2C292,#DFBC87 65%,#DFBC87);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.4),0 18px 30px -16px rgba(223,187,134,.7)}
+.shs-ls,.shs-tg,.shs-q{background:rgba(255,255,255,.06);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.shs-pb{background:var(--sheet,var(--card));-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}

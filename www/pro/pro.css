@@ -1,0 +1,138 @@
+/* ═══════════════════════════════════════════════════════════════
+   শিখন ভল্ট · Pro Depth ডিজাইন সিস্টেম
+   ৩ডি অনুভূতি আসে শুধু স্তর-করা হাইলাইট, মোটা প্রান্ত ও ছোট ছায়া থেকে —
+   কোনো backdrop-blur নেই, স্ক্রলে কোনো JS নেই, অসীম অ্যানিমেশন নেই।
+   এই ফাইল সবার শেষে লোড হয়।
+   ═══════════════════════════════════════════════════════════════ */
+:root{
+  --fb:'Poppins','Anek Bangla','Noto Sans Bengali','Kohinoor Bangla',system-ui,sans-serif;
+  --fl:'Poppins','Anek Bangla','Noto Sans Bengali','Kohinoor Bangla',system-ui,sans-serif;
+  --p-grad:linear-gradient(150deg,#E1C08F 0%,#DCB67D 58%,#DCB67D 100%);
+  --p-key:#BF8733;                 /* বোতামের নিচের "পুরুত্ব" */
+  --p-s1:#FFFFFF;--p-s2:#FCF9F5;--p-edge:rgba(210,161,87,.15);--p-hi:rgba(255,255,255,.95);
+  --p-sh1:rgba(98,80,52,.10);--p-sh2:rgba(202,143,54,.28);--p-thick:rgba(210,161,87,.16);
+  --p-field:#FBF7F2;--p-r:24px;
+  --p-scene:radial-gradient(70% 38% at 90% 0%,rgba(227,196,149,.34),transparent 70%),radial-gradient(60% 34% at 0% 30%,rgba(223,187,134,.26),transparent 70%),radial-gradient(80% 40% at 60% 100%,rgba(227,196,149,.22),transparent 70%),linear-gradient(180deg,#FCF9F4,#F9F3EA)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --p-s1:#352F27;--p-s2:#231F1A;--p-edge:rgba(234,212,178,.17);--p-hi:rgba(255,255,255,.10);
+  --p-sh1:rgba(0,0,0,.5);--p-sh2:rgba(0,0,0,.55);--p-thick:rgba(0,0,0,.5);--p-field:#1D1A15;
+  --p-scene:radial-gradient(70% 38% at 90% 0%,rgba(221,183,127,.34),transparent 70%),radial-gradient(60% 34% at 0% 32%,rgba(208,157,80,.24),transparent 70%),radial-gradient(80% 40% at 60% 100%,rgba(210,161,87,.22),transparent 70%),linear-gradient(180deg,#171511,#0A0908)}}
+:root[data-theme="dark"]{
+  --p-s1:#352F27;--p-s2:#231F1A;--p-edge:rgba(234,212,178,.17);--p-hi:rgba(255,255,255,.10);
+  --p-sh1:rgba(0,0,0,.5);--p-sh2:rgba(0,0,0,.55);--p-thick:rgba(0,0,0,.5);--p-field:#1D1A15;
+  --p-scene:radial-gradient(70% 38% at 90% 0%,rgba(221,183,127,.34),transparent 70%),radial-gradient(60% 34% at 0% 32%,rgba(208,157,80,.24),transparent 70%),radial-gradient(80% 40% at 60% 100%,rgba(210,161,87,.22),transparent 70%),linear-gradient(180deg,#171511,#0A0908)}
+
+html.pro{-webkit-tap-highlight-color:transparent}
+html.pro *{touch-action:manipulation}
+html.pro body{font-feature-settings:"kern","liga";-webkit-font-smoothing:antialiased;text-rendering:optimizeSpeed}
+
+/* ── ১) ওয়ালপেপার: একটিমাত্র স্থির স্তর, একবারই আঁকা হয় ── */
+html.pro .scene{background:var(--p-scene);contain:strict}
+html.pro .scene .sc,html.pro .sc-noise{display:none}
+
+/* ── ২) সব প্যানেল: ব্লার ছাড়া সলিড ৩ডি সারফেস ── */
+html.pro .g:not(.hero){
+  background:linear-gradient(180deg,var(--p-s1),var(--p-s2));
+  border:1px solid var(--p-edge);
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+  box-shadow:inset 0 1px 0 var(--p-hi),0 1px 2px var(--p-sh1),0 12px 22px -14px var(--p-sh2),0 3px 0 -1px var(--p-thick)}
+html.pro .g::before{display:none}               /* mask-composite বর্ডার ভারী ছিল */
+html.pro .c::after{display:none}
+
+/* ── ৩) হিরো ── */
+html.pro .hero{border-radius:30px;border:1px solid var(--p-edge);-webkit-backdrop-filter:none;backdrop-filter:none;
+  box-shadow:inset 0 1px 0 var(--p-hi),0 1px 2px var(--p-sh1),0 18px 30px -18px var(--p-sh2),0 4px 0 -1px var(--p-thick)}
+html.pro .hero h1{letter-spacing:-.02em;line-height:1.18}
+html.pro .hero .sub{opacity:.8}
+html.pro .st{border-radius:18px;background:linear-gradient(180deg,var(--p-s1),var(--p-s2));border:1px solid var(--p-edge);
+  box-shadow:inset 0 1px 0 var(--p-hi),0 6px 12px -8px var(--p-sh2)}
+html.pro .st:after{display:none}
+html.pro .st b{font-variant-numeric:tabular-nums}
+html.pro .bar{border-radius:99px;box-shadow:inset 0 2px 4px var(--p-sh1)}
+html.pro .bar i{background:var(--p-grad);border-radius:99px;box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+
+/* ── ৪) ভিডিও কার্ড ── */
+html.pro .c,html.pro .c.stack{border-radius:var(--p-r);padding:10px;gap:12px;
+  transition:transform .16s cubic-bezier(.2,.8,.3,1)}
+html.pro .c:not(.stack){content-visibility:auto;contain-intrinsic-size:auto 380px}
+html.pro .c:hover{transform:none;box-shadow:inset 0 1px 0 var(--p-hi),0 1px 2px var(--p-sh1),0 12px 22px -14px var(--p-sh2),0 3px 0 -1px var(--p-thick)}
+html.pro .fw{border-radius:18px;overflow:hidden;background:#1B1813;
+  box-shadow:0 0 0 1px rgba(255,255,255,.10),0 10px 16px -10px rgba(27,24,19,.75)}
+html.pro .fw:after{background:linear-gradient(180deg,rgba(255,255,255,.14) 0,transparent 22%,transparent 55%,rgba(21,19,16,.55) 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+html.pro .fw img{transition:none;transform:translateZ(0)}
+/* ৩ডি প্লে-বোতাম: চকচকে ডিস্ক */
+html.pro .tri{width:58px;height:58px;color:#D8AC6B;
+  background:radial-gradient(circle at 34% 26%,#fff 0,#FAF5EE 55%,#F1E5D4 100%);
+  box-shadow:inset 0 -3px 6px rgba(210,161,87,.28),0 0 0 6px rgba(255,255,255,.2),0 10px 16px -6px rgba(26,23,18,.7);
+  transition:transform .15s}
+html.pro .play:active .tri{transform:scale(.92)}
+html.pro .ct{font-size:12px;font-weight:600;padding:3px 11px;background:rgba(var(--pri-rgb),.12);border:1px solid rgba(var(--pri-rgb),.28)}
+html.pro .ttl{font-size:16.5px;line-height:1.4;font-weight:650;letter-spacing:-.005em}
+html.pro .pov,html.pro .rib{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 8px -3px rgba(0,0,0,.55)}
+
+/* ── ৫) বোতাম: "কি-ক্যাপ" ৩ডি — চাপলে সত্যিই দেবে যায় ── */
+html.pro .btn,html.pro .seg .s:first-child:not(.ok){
+  background:var(--p-grad);border:1px solid rgba(255,255,255,.22);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 3px 0 var(--p-key),0 12px 16px -8px rgba(219,179,120,.8);
+  transition:transform .09s,box-shadow .09s}
+html.pro .btn:active,html.pro .seg .s:first-child:not(.ok):active{
+  transform:translateY(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 0 0 var(--p-key),0 4px 8px -4px rgba(219,179,120,.8)}
+html.pro .seg .s{border-radius:14px;min-height:46px;font-weight:600;
+  background:linear-gradient(180deg,var(--p-s1),var(--p-s2));border:1px solid var(--p-edge);
+  box-shadow:inset 0 1px 0 var(--p-hi),0 2px 0 var(--p-thick);transition:transform .09s,box-shadow .09s}
+html.pro .seg .s:not(:first-child):active{transform:translateY(2px);box-shadow:inset 0 1px 0 var(--p-hi),0 0 0 var(--p-thick)}
+html.pro .seg .s:first-child:not(.ok) i,html.pro .seg .s:first-child:not(.ok) span{color:#fff}
+html.pro .seg .s:first-child.ok{box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+html.pro .gh{border-radius:14px;background:linear-gradient(180deg,var(--p-s1),var(--p-s2));border:1px solid var(--p-edge);
+  box-shadow:inset 0 1px 0 var(--p-hi),0 2px 0 var(--p-thick);transition:transform .09s}
+html.pro .gh:active{transform:translateY(2px);box-shadow:inset 0 1px 0 var(--p-hi)}
+
+/* ── ৬) আইকন-টাইল ও "নতুন যোগ করুন" ── */
+html.pro .tog .pl,html.pro .dz .dzi,html.pro .empty:before{background:var(--p-grad);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 3px 0 var(--p-key),0 10px 14px -8px rgba(219,179,120,.8)}
+html.pro .tog{border-radius:22px}
+html.pro .tog:active{transform:translateY(2px)}
+html.pro .tb.on,html.pro .chip.on,html.pro .tools .chips .chip.on{background:var(--p-grad);color:#fff;border-color:transparent;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 2px 0 var(--p-key)}
+
+/* ── ৭) ইনপুট: ভেতরে-দাবানো ফিল্ড ── */
+html.pro input:not([type=file]):not([type=checkbox]):not([type=range]),html.pro textarea,html.pro select{
+  background-color:var(--p-field);border:1px solid var(--p-edge);border-radius:14px;
+  box-shadow:inset 0 2px 5px var(--p-sh1)}
+html.pro input:focus,html.pro textarea:focus{outline:0;border-color:rgba(var(--pri-rgb),.7);
+  box-shadow:inset 0 2px 5px var(--p-sh1),0 0 0 3px rgba(var(--pri-rgb),.2)}
+
+/* ── ৮) ফ্লোটিং ডক (একমাত্র ফিক্সড প্যানেল) ── */
+html.pro .gdock{background:linear-gradient(180deg,var(--p-s1),var(--p-s2));border:1px solid var(--p-edge);
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+  box-shadow:inset 0 1px 0 var(--p-hi),0 14px 24px -10px var(--p-sh2),0 3px 0 -1px var(--p-thick)}
+html.pro .gdock::before{display:none}
+html.pro .sheet-bd{background:rgba(16,14,12,.6)}
+
+/* ── ৯) কম নড়াচড়া চাইলে সব স্থির ── */
+@media (prefers-reduced-motion:reduce){html.pro *{animation:none!important;transition:none!important}}
+
+html.pro .gd-add,html.pro .gd-add svg{color:#fff}
+html.pro .gd-add svg{stroke:#fff}
+
+/* ═══ পাশে চওড়া হওয়া ঠিক করা: কোনো কিছুই স্ক্রিনের চেয়ে বড় হতে পারবে না ═══ */
+html.pro,html.pro body{max-width:100%;overflow-x:clip}
+html.pro .wrap,html.pro .sec{min-width:0;max-width:100%}
+html.pro .tools{min-width:0}
+html.pro .grid{grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){html.pro .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+html.pro .c,html.pro .c.stack{min-width:0;max-width:100%}
+html.pro .c>*,html.pro .bd,html.pro .mt,html.pro .seg>*{min-width:0}
+html.pro .ttl,html.pro .nt,html.pro .ex,html.pro .fm,html.pro .ntw{min-width:0;max-width:100%;overflow-wrap:anywhere}
+html.pro .stats,html.pro .seg{grid-template-columns:repeat(3,minmax(0,1fr))}
+html.pro .mm{grid-template-columns:repeat(2,minmax(0,1fr))}
+html.pro .chips{max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+html.pro .chips::-webkit-scrollbar{display:none}
+html.pro .chips .chip{flex:0 0 auto}
+html.pro img,html.pro video,html.pro iframe{max-width:100%}
+
+/* ফেসবুক: না চললে এক ট্যাপে ফেসবুকে খোলার ছোট বোতাম */
+html.pro .fbx{position:absolute;top:8px;right:8px;z-index:3;height:30px;padding:0 12px;border-radius:99px;border:1px solid rgba(255,255,255,.3);
+  background:rgba(28,25,20,.72);color:#fff;font:600 12px/1 var(--fl);box-shadow:0 4px 8px -3px rgba(0,0,0,.6);opacity:.9}
+html.pro .fbx:active{transform:scale(.95)}

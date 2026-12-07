@@ -1,0 +1,372 @@
+/* ═══════════════════════════════════════════════════════════════
+   শিখন ভল্ট · LUXE NOIR থিম
+   চারকোল-কালো সফট-৩ডি প্যানেল + গোল্ড/ক্যারামেল অ্যাকসেন্ট।
+   এই ফাইল সবার শেষে লোড হয় — পুরনো সব থিমের উপরে বসে।
+   রং বদলাতে চাইলে শুধু নিচের --lx-* ভ্যারিয়েবলগুলো বদলান।
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── ১) ডিজাইন টোকেন: ডার্ক (ডিফল্ট, ছবির থিম) ── */
+:root,
+:root[data-theme="dark"],
+:root:not([data-theme="light"]){
+  --lx-gold:#D9A566;        /* মূল গোল্ড */
+  --lx-gold-hi:#EDC88F;     /* হাইলাইট / শ্যাম্পেন */
+  --lx-gold-lo:#B9803A;     /* ব্রোঞ্জ */
+  --lx-gold-key:#6E4A1E;    /* বোতামের নিচের "পুরুত্ব" */
+  --lx-on-gold:#1B1309;     /* সোনালি বোতামের লেখা */
+  --lx-grad:linear-gradient(150deg,#EDC88F 0%,#D9A566 52%,#B9803A 100%);
+
+  --bg:#0F0F10;--bg-rgb:15,15,16;
+  --ink:#F2EADF;--ink-rgb:242,234,223;
+  --mut:#A89E8F;
+  --line:rgba(255,255,255,.075);
+  --hl:rgba(255,255,255,.10);
+  --pri:#D9A566;--pri-rgb:217,165,102;--pri-ink:#1B1309;--pri2:#B9803A;
+  --tint:rgba(217,165,102,.14);
+  --ok:#8CC5A0;--ok-rgb:140,197,160;
+  --card:#1A1A1B;--card-rgb:26,26,27;
+  --field:#121213;
+  --sh:0 24px 44px -22px rgba(0,0,0,.85);
+  --inset:inset 0 2px 7px rgba(0,0,0,.6);
+
+  --gbase:rgba(0,0,0,0);--ga:#202021;--gb:#161617;
+  --gedge:rgba(255,255,255,.14);--gedge2:rgba(217,165,102,.28);--ghi:rgba(255,255,255,.08);
+  --gsh:rgba(0,0,0,.8);--glite:#1A1A1B;--bar:rgba(15,15,16,.86);--sheet:#19191A;
+  --vbg:#0B0B0C;--toastbg:#262628;--pilla:#262627;--pillb:#1B1B1C;
+  --hero-a:rgba(217,165,102,.16);--hero-b:rgba(0,0,0,0);
+  --em1:#EDC88F;--em2:#D9A566;--em3:#B9803A;
+  --wm1:#F2D9AE;--wm2:#D9A566;--wm3:#B9803A;
+  --sb1:#141415;--sb2:#0F0F10;--sb3:#0A0A0B;--star-o:0;
+
+  --p-grad:linear-gradient(150deg,#EDC88F 0%,#D9A566 52%,#B9803A 100%);
+  --p-key:#6E4A1E;
+  --p-s1:#202021;--p-s2:#161617;
+  --p-edge:rgba(255,255,255,.075);--p-hi:rgba(255,255,255,.075);
+  --p-sh1:rgba(0,0,0,.55);--p-sh2:rgba(0,0,0,.75);--p-thick:rgba(0,0,0,.65);
+  --p-field:#111112;
+  --p-scene:radial-gradient(70% 34% at 88% 0%,rgba(217,165,102,.12),transparent 70%),radial-gradient(60% 30% at 0% 38%,rgba(217,165,102,.05),transparent 70%),linear-gradient(180deg,#151516,#0C0C0D);
+
+  /* লেখা ও শিরোনামের ফন্ট: ইংরেজিতে Cormorant, বাংলায় Tiro Bangla (সেরিফ) */
+  --fd:'Cormorant Garamond','Tiro Bangla','Noto Serif Bengali','Kohinoor Bangla',Georgia,serif;
+  --fb:'Poppins','Anek Bangla','Noto Sans Bengali','Kohinoor Bangla',system-ui,sans-serif;
+  --fl:'Poppins','Anek Bangla','Noto Sans Bengali','Kohinoor Bangla',system-ui,sans-serif;
+  color-scheme:dark;
+}
+
+/* ── ২) লাইট থিম: শ্যাম্পেন-আইভরি + গাঢ় গোল্ড (ডার্কের সঙ্গী) ── */
+:root[data-theme="light"]{
+  --lx-gold:#A9772F;--lx-gold-hi:#D9A566;--lx-gold-lo:#8A5E22;--lx-gold-key:#6E4A1E;
+  --bg:#F5EFE5;--bg-rgb:245,239,229;
+  --ink:#1D1810;--ink-rgb:29,24,16;
+  --mut:#6F6454;
+  --line:rgba(120,90,40,.16);--hl:rgba(120,90,40,.14);
+  --pri:#A9772F;--pri-rgb:169,119,47;--pri-ink:#fff;--pri2:#8A5E22;
+  --tint:rgba(169,119,47,.12);
+  --ok:#2F6B4E;--ok-rgb:47,107,78;
+  --card:#FFFCF6;--card-rgb:255,252,246;--field:#F1EADD;
+  --sh:0 18px 34px -22px rgba(90,60,20,.4);
+  --inset:inset 0 2px 6px rgba(90,60,20,.12);
+  --ga:#FFFDF8;--gb:#F6EFE3;--gedge:rgba(255,255,255,1);--gedge2:rgba(169,119,47,.3);--ghi:rgba(255,255,255,.95);
+  --gsh:rgba(90,60,20,.35);--glite:#FFFCF6;--bar:rgba(245,239,229,.9);--sheet:#FFFBF3;
+  --vbg:#EDE4D3;--toastbg:#2A2318;--pilla:#FFFDF8;--pillb:#F3EBDC;
+  --hero-a:rgba(217,165,102,.28);--hero-b:rgba(0,0,0,0);
+  --em1:#D9A566;--em2:#B9803A;--em3:#8A5E22;--wm1:#C99650;--wm2:#A9772F;--wm3:#7A5120;
+  --sb1:#F8F2E8;--sb2:#F1E9DA;--sb3:#E9DFCC;
+  --p-s1:#FFFDF8;--p-s2:#F5EDE0;
+  --p-edge:rgba(140,100,40,.16);--p-hi:rgba(255,255,255,.95);
+  --p-sh1:rgba(90,60,20,.10);--p-sh2:rgba(90,60,20,.28);--p-thick:rgba(140,100,40,.18);
+  --p-field:#F1EADD;
+  --p-scene:radial-gradient(70% 34% at 90% 0%,rgba(217,165,102,.30),transparent 70%),radial-gradient(60% 30% at 0% 40%,rgba(217,165,102,.14),transparent 70%),linear-gradient(180deg,#F8F2E8,#EFE6D6);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:light){
+  :root:not([data-theme="dark"]):not([data-theme="light"]){color-scheme:light}
+}
+
+/* ── ৩) টাইপোগ্রাফি: শিরোনামে সেরিফ, বাকিটা পরিচ্ছন্ন সান্স ── */
+h1,.sec h3,.tog .tl,.add h2,.bt b,.dk-h h3,.empty b,.dkt .dkl,.st b{
+  font-family:var(--fd);font-weight:500;letter-spacing:0;font-variant-numeric:lining-nums}
+h1{font-size:clamp(28px,7.6vw,46px);line-height:1.3}
+.sec h3{font-size:27px}
+.st b{font-size:34px;font-weight:500}
+.bt b{font-size:25px;font-weight:600;letter-spacing:.01em}
+.bt small{letter-spacing:.03em;color:var(--mut)}
+/* ছবির মতো শিরোনামের নিচে ছোট গোল্ড দাগ + ধূসর দাগ */
+.sec h3{position:relative;padding-bottom:11px}
+.sec h3::after{content:"";position:absolute;left:0;bottom:0;width:34px;height:3px;border-radius:3px;
+  background:var(--lx-grad);box-shadow:20px 0 0 -0px rgba(255,255,255,.14),0 0 10px rgba(217,165,102,.35)}
+.sec h3::before{display:none}
+.sec{align-items:flex-start}
+h1 em{background:linear-gradient(90deg,var(--em1),var(--em2) 60%,var(--em3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.bt b{background:linear-gradient(90deg,var(--wm1),var(--wm2) 55%,var(--wm3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tph,.dlab{color:var(--mut);letter-spacing:.12em}
+
+/* ── ৪) ওয়ালপেপার: প্রায়-কালো, উপরের কোণে হালকা সোনালি আলো ── */
+html.pro .scene{background:var(--p-scene)}
+html,body{background-color:var(--bg)}
+
+/* ── ৫) প্যানেল: সফট রেইজড চারকোল (ছবির ড্যাশবোর্ড কার্ডের মতো) ── */
+html.pro .g:not(.hero),html.pro .gdock,html.pro .st,html.pro .tt{
+  background:linear-gradient(180deg,var(--p-s1),var(--p-s2));
+  border:1px solid var(--p-edge);
+  box-shadow:inset 0 1px 0 var(--p-hi),0 1px 2px var(--p-sh1),0 16px 28px -16px var(--p-sh2),0 3px 0 -1px var(--p-thick)}
+html.pro .hero{
+  background:
+    radial-gradient(90% 70% at 100% 0%,var(--hero-a),transparent 62%),
+    linear-gradient(160deg,var(--p-s1),var(--p-s2));
+  border:1px solid var(--p-edge);
+  box-shadow:inset 0 1px 0 var(--p-hi),0 1px 2px var(--p-sh1),0 22px 36px -20px var(--p-sh2),0 4px 0 -1px var(--p-thick)}
+html.pro .hero::after{content:"";position:absolute;left:22px;right:22px;top:0;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(237,200,143,.55),transparent)}
+/* ম্যাক-স্টাইল তিন রঙা ডট → একরঙা গোল্ড/ধূসর */
+.wdots i:nth-child(n){background:rgba(255,255,255,.16);color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.wdots i:nth-child(1){background:var(--lx-gold);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 8px rgba(217,165,102,.55)}
+:root[data-theme="light"] .wdots i:nth-child(n){background:rgba(120,90,40,.2)}
+:root[data-theme="light"] .wdots i:nth-child(1){background:var(--lx-gold)}
+/* স্ট্যাট কার্ডের গ্লো: সব গোল্ড */
+.st:nth-child(n){--c:#D9A566}
+.st:nth-child(2){--c:#EDC88F}.st:nth-child(3){--c:#B9803A}
+.st:after{opacity:.35}
+
+/* ── ৬) প্রাইমারি বোতাম: ছবির "ADD TO BAG" — গোল্ড গ্রেডিয়েন্ট, গাঢ় লেখা ── */
+html.pro .btn,html.pro .seg .s:first-child:not(.ok),.btn{
+  background:var(--lx-grad);color:var(--lx-on-gold);
+  border:1px solid rgba(255,235,200,.35);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 3px 0 var(--lx-gold-key),0 14px 20px -10px rgba(217,165,102,.55);
+  text-shadow:0 1px 0 rgba(255,255,255,.25);font-weight:600;letter-spacing:.02em}
+html.pro .btn:active,html.pro .seg .s:first-child:not(.ok):active{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 0 0 var(--lx-gold-key),0 5px 10px -6px rgba(217,165,102,.6)}
+html.pro .seg .s:first-child:not(.ok) i,html.pro .seg .s:first-child:not(.ok) span,.btn *{color:var(--lx-on-gold)}
+.btn:disabled{opacity:.5;filter:saturate(.6)}
+/* গোল্ড আইকন-টাইল ও "+" বোতাম */
+html.pro .tog .pl,html.pro .dz .dzi,html.pro .empty:before,.tog .pl,.dz .dzi,.empty:before{
+  background:var(--lx-grad);color:var(--lx-on-gold);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 3px 0 var(--lx-gold-key),0 12px 18px -10px rgba(217,165,102,.6)}
+.gd-add,html.pro .gd-add{background:var(--lx-grad);color:var(--lx-on-gold);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55),inset 0 -6px 12px rgba(110,74,30,.35),0 4px 0 var(--lx-gold-key),0 18px 26px -10px rgba(217,165,102,.55)}
+.gd-add svg,html.pro .gd-add svg{color:var(--lx-on-gold);stroke:var(--lx-on-gold)}
+.gd-add.on{background:var(--lx-grad)}
+
+/* ── ৭) সিলেক্টেড পিল: ছবির "Outerwear" — কালো রেইজড + গোল্ড বর্ডার-গ্লো ── */
+html.pro .tb.on,html.pro .chip.on,html.pro .tools .chips .chip.on,.chip.on,.tools .chips .chip.on,.tb.on,.rdv.on,.rdfb.on,.rdlb.on{
+  background:linear-gradient(180deg,#242425,#19191A);color:var(--lx-gold-hi);
+  border:1px solid rgba(217,165,102,.65);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 0 1px rgba(217,165,102,.12),0 8px 18px -8px rgba(217,165,102,.45)}
+html.pro .chip.on em,.chip.on em{background:rgba(217,165,102,.2);color:var(--lx-gold-hi)}
+html.pro[data-theme="light"] .chip.on,html.pro[data-theme="light"] .tools .chips .chip.on,html.pro[data-theme="light"] .tb.on,
+html.pro[data-theme="light"] .rdv.on,html.pro[data-theme="light"] .rdfb.on,html.pro[data-theme="light"] .rdlb.on{
+  background:linear-gradient(180deg,#FFF8EA,#F6E9CF);color:#7A5120;border-color:rgba(169,119,47,.75);
+  box-shadow:inset 0 1px 0 #fff,0 8px 16px -8px rgba(169,119,47,.45)}
+html.pro[data-theme="light"] .chip.on em{background:rgba(169,119,47,.18);color:#7A5120}
+.tt.on{background:linear-gradient(160deg,color-mix(in srgb,var(--k1) 22%,#1b1b1c),#151516);border-color:rgba(217,165,102,.45)}
+.tt.on:after{background:var(--lx-gold)}
+
+/* ── ৮) নিচের ডক: সক্রিয় আইটেমে গোল্ড রিং ── */
+.gd.on{color:var(--lx-gold-hi);background:linear-gradient(180deg,#262627,#1A1A1B);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 0 0 1px rgba(217,165,102,.55),0 10px 18px -10px rgba(217,165,102,.4)}
+.gd.on svg{filter:drop-shadow(0 0 6px rgba(217,165,102,.7))}
+:root[data-theme="light"] .gd.on{color:#7A5120;background:linear-gradient(180deg,#FFF8EA,#F6E9CF)}
+.gd-badge{background:var(--lx-grad);color:var(--lx-on-gold)}
+
+/* ── ৯) ইনপুট/সার্চ: ভেতরে-দাবানো কালো ফিল্ড + গোল্ড ফোকাস ── */
+html.pro input:not([type=file]):not([type=checkbox]):not([type=range]),html.pro textarea,html.pro select,
+.tools .sb input,input,textarea{background-color:var(--field);border-color:var(--line);color:var(--ink);box-shadow:var(--inset)}
+html.pro input:focus,html.pro textarea:focus,.tools .sb input:focus,input:focus,textarea:focus{
+  border-color:rgba(217,165,102,.75);box-shadow:var(--inset),0 0 0 3px rgba(217,165,102,.16),0 0 20px -6px rgba(217,165,102,.5)}
+::selection{background:rgba(217,165,102,.35);color:inherit}
+
+
+/* ── ১০) কার্ডের ভিডিও থাম্ব ও প্লে-ডিস্ক: গোল্ড ── */
+html.pro .fw,.fw{background:#0B0B0C;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 12px 18px -10px rgba(0,0,0,.85)}
+html.pro .tri,.tri{color:#7A5120;background:radial-gradient(circle at 34% 26%,#FFF4DC 0,#EDC88F 55%,#C99650 100%);
+  box-shadow:inset 0 -3px 6px rgba(110,74,30,.35),0 0 0 6px rgba(237,200,143,.16),0 10px 18px -6px rgba(0,0,0,.8)}
+.play{background:linear-gradient(160deg,#242018,#0B0B0C)}
+html.pro .ct,.ct{background:rgba(217,165,102,.12);border:1px solid rgba(217,165,102,.34);color:var(--lx-gold-hi)}
+:root[data-theme="light"] .ct{color:#7A5120}
+.rib{background:linear-gradient(145deg,#7DB08F,#4C8466);color:#fff}
+.bar i,html.pro .bar i{background:var(--lx-grad);box-shadow:0 0 12px rgba(217,165,102,.55),inset 0 1px 0 rgba(255,255,255,.45)}
+.bar i:after{background:#FFF4DC;box-shadow:0 0 12px 3px rgba(217,165,102,.7)}
+.hsec{color:var(--ok)}
+
+/* ── ১১) ছোট বাটন/ঘোস্ট/সেগমেন্ট ── */
+html.pro .gh,html.pro .seg .s{background:linear-gradient(180deg,var(--p-s1),var(--p-s2));border:1px solid var(--p-edge);color:var(--ink)}
+.gh:hover{border-color:rgba(217,165,102,.55)}
+.sec span{color:var(--ink);background:linear-gradient(180deg,var(--p-s1),var(--p-s2));border:1px solid var(--p-edge)}
+.dz{border:1.5px dashed rgba(217,165,102,.45);background:var(--field)}
+.add h2:after,label:before{background:var(--lx-grad);box-shadow:0 0 10px rgba(217,165,102,.45)}
+a{color:var(--lx-gold-hi)}
+:root[data-theme="light"] a{color:#8A5E22}
+.sheet-bd,html.pro .sheet-bd{background:rgba(0,0,0,.66)}
+
+/* ── ১২) ফোকাস দৃশ্যমান (কিবোর্ড) ── */
+:focus-visible{outline:2px solid rgba(237,200,143,.85);outline-offset:2px}
+
+/* ── ১৩) ফাইল-ধরনের রং: মার্জিত, মিউটেড জুয়েল-টোন (চোখে লাগে না, তবু চেনা যায়) ── */
+html.pro .k-note{--k1:#B98A4E;--k2:#5B3E1B}
+html.pro .k-image{--k1:#B4755A;--k2:#5E3426}
+html.pro .k-pdf{--k1:#B0575A;--k2:#5A2327}
+html.pro .k-ppt{--k1:#BE7A55;--k2:#69321C}
+html.pro .k-excel{--k1:#6FA283;--k2:#2E5A41}
+html.pro .k-gdoc{--k1:#6FA283;--k2:#2E5A41}
+html.pro .k-word{--k1:#C7A15F;--k2:#5F4B2C}
+html.pro .k-doc{--k1:#D7AB69;--k2:#8A5E22}
+html.pro .k-audio{--k1:#E3C68F;--k2:#B9803A}
+html.pro .k-video{--k1:#6A5740;--k2:#1B1712}
+html.pro .k-file{--k1:#C29044;--k2:#4A3C26}
+
+/* ── ১৪) কার্ডের ধরন-ব্যাজ: মিউটেড টোন ── */
+html.pro .pov.p-note{background:linear-gradient(145deg,#B98A4E,#6B4A22)}
+html.pro .pov.p-image{background:linear-gradient(145deg,#B4755A,#6B3A2A)}
+html.pro .pov.p-pdf{background:linear-gradient(145deg,#B0575A,#6A2A2E)}
+html.pro .pov.p-excel,html.pro .pov.p-gdoc{background:linear-gradient(145deg,#6FA283,#3C6B50)}
+html.pro .pov.p-ppt{background:linear-gradient(145deg,#BE7A55,#7A3C1F)}
+html.pro .pov.p-word,html.pro .pov.p-doc{background:linear-gradient(145deg,#C7A15F,#7A5C2C)}
+html.pro .pov.p-audio{background:linear-gradient(145deg,#E3C68F,#B9803A);color:#1B1309}
+html.pro .pov.p-video{background:linear-gradient(145deg,#6A5740,#2A2218)}
+html.pro .pov.p-youtube{background:#C8352B}
+.art blockquote,.dpg.art blockquote{border-left-color:var(--lx-gold)}
+:root[data-theme="dark"] .art blockquote,:root[data-theme="dark"] .dpg.art blockquote{background:rgba(217,165,102,.08);color:var(--ink)}
+.rib,html.pro .rib{background:linear-gradient(145deg,#6FA283,#3C6B50)}
+
+/* ── ১৫) সেটিংসের সোনালি অ্যাকশন কার্ড: গাঢ় লেখা (পড়তে সহজ) ── */
+.dact.pri,html.pro .dact.pri{background:var(--lx-grad);color:var(--lx-on-gold);border-color:rgba(255,235,200,.35);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 3px 0 var(--lx-gold-key),0 18px 26px -14px rgba(217,165,102,.55)}
+.dact.pri b,.dact.pri small{color:var(--lx-on-gold)}
+.dact.pri small{opacity:.78}
+.dact.pri .dai{background:rgba(27,19,9,.14);color:var(--lx-on-gold);box-shadow:none}
+.dact .dai,.dki{background:var(--lx-grad);color:var(--lx-on-gold)}
+.dact .dai.o{background:linear-gradient(145deg,#F2D6A2,#B9803A)}
+.dsi,.dai,.dki,.fi .fic,.dk-ic,.tt .ti{color:var(--lx-on-gold)}
+.tt .ti{color:#fff}
+
+/* ── ১৬) কণ্ঠ পাঠক বোতাম ও সতর্কবার্তা ── */
+html.pro .rdfb:not(.on),html.pro .rdlb:not(.on),html.pro .rdv:not(.on){background:var(--lx-grad);color:var(--lx-on-gold);
+  border:1px solid rgba(255,235,200,.35);text-shadow:none}
+html.pro .rdfb:not(.on) *,html.pro .rdlb:not(.on) *,html.pro .rdv:not(.on) *{color:var(--lx-on-gold)}
+.rdwarn button,html.pro .rdwarn button{background:var(--lx-grad);color:var(--lx-on-gold);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 0 var(--lx-gold-key)}
+.rdwarn{background:rgba(217,165,102,.10);border-color:rgba(217,165,102,.32)}
+.dchip.warn,.dwn,.xnote{color:#E3BF86;background:rgba(217,165,102,.12)}
+:root[data-theme="light"] .dchip.warn,:root[data-theme="light"] .dwn,:root[data-theme="light"] .xnote{color:#7A5120}
+
+/* ═══════════════════════════════════════════════════════════════
+   ১৭) লাইট থিম আপগ্রেড — "আইভরি রয়্যাল"
+   পরিচ্ছন্ন আইভরি-সাদা জমিন, চুলের মতো সরু বর্ডার, গভীর এসপ্রেসো কালি
+   ও পরিমিত শ্যাম্পেন-গোল্ড। ডার্ক থিম এতে অপরিবর্তিত।
+   ═══════════════════════════════════════════════════════════════ */
+:root[data-theme="light"]{
+  --lx-gold:#A97F2F;--lx-gold-hi:#E8CF93;--lx-gold-lo:#8A6420;--lx-gold-key:#7A5A1E;--lx-on-gold:#2A1D08;
+  --lx-grad:linear-gradient(145deg,#EBD29A 0%,#D2AC62 48%,#B38A38 100%);
+
+  --bg:#F7F4EE;--bg-rgb:247,244,238;
+  --ink:#1B1713;--ink-rgb:27,23,19;
+  --mut:#6A6154;
+  --line:rgba(60,45,20,.11);--hl:rgba(60,45,20,.10);
+  --pri:#A97F2F;--pri-rgb:169,127,47;--pri-ink:#fff;--pri2:#8A6420;
+  --tint:rgba(169,127,47,.10);
+  --ok:#1F6B4A;--ok-rgb:31,107,74;
+  --card:#FFFFFF;--card-rgb:255,255,255;--field:#FFFFFF;
+  --sh:0 1px 2px rgba(40,28,10,.05),0 14px 30px -18px rgba(40,28,10,.22);
+  --inset:inset 0 0 0 rgba(0,0,0,0);
+
+  --ga:#FFFFFF;--gb:#FCFAF6;--gedge:rgba(60,45,20,.10);--gedge2:rgba(169,127,47,.28);--ghi:rgba(255,255,255,1);
+  --gsh:rgba(40,28,10,.22);--glite:#FFFFFF;--bar:rgba(250,248,243,.84);--sheet:#FFFFFF;
+  --vbg:#EFEAE0;--toastbg:#1F1A14;--pilla:#FFFFFF;--pillb:#FAF7F1;
+  --hero-a:rgba(214,178,100,.20);--hero-b:rgba(0,0,0,0);
+  --em1:#C9A055;--em2:#A97F2F;--em3:#80591A;--wm1:#C9A055;--wm2:#A97F2F;--wm3:#80591A;
+  --sb1:#FBF9F4;--sb2:#F5F1E9;--sb3:#EDE7DA;
+
+  --p-s1:#FFFFFF;--p-s2:#FCFAF6;
+  --p-edge:rgba(60,45,20,.10);--p-hi:rgba(255,255,255,1);
+  --p-sh1:rgba(40,28,10,.05);--p-sh2:rgba(40,28,10,.20);--p-thick:rgba(0,0,0,0);
+  --p-field:#FFFFFF;
+  --p-scene:radial-gradient(70% 30% at 92% 0%,rgba(214,178,100,.20),transparent 70%),
+            radial-gradient(60% 26% at 0% 34%,rgba(214,178,100,.08),transparent 70%),
+            linear-gradient(180deg,#FAF8F3,#F4F0E8);
+}
+:root[data-theme="light"] .wdots i:nth-child(n){background:rgba(60,45,20,.16);box-shadow:none}
+:root[data-theme="light"] .wdots i:nth-child(1){background:var(--lx-grad);box-shadow:0 0 0 3px rgba(169,127,47,.14)}
+
+/* প্যানেল: সাদা কার্ড, সরু বর্ডার, নরম ছায়া (মোটা "শেলফ" নেই) */
+html.pro[data-theme="light"] .g:not(.hero),html.pro[data-theme="light"] .st,html.pro[data-theme="light"] .tt{
+  background:#fff;border:1px solid rgba(60,45,20,.10);
+  box-shadow:0 1px 2px rgba(40,28,10,.04),0 14px 28px -20px rgba(40,28,10,.28)}
+html.pro[data-theme="light"] .hero{
+  background:radial-gradient(90% 70% at 100% 0%,rgba(214,178,100,.20),transparent 62%),linear-gradient(165deg,#FFFFFF,#FBF8F2);
+  border:1px solid rgba(60,45,20,.10);
+  box-shadow:0 1px 2px rgba(40,28,10,.05),0 26px 44px -26px rgba(40,28,10,.30)}
+html.pro[data-theme="light"] .hero::after{background:linear-gradient(90deg,transparent,rgba(169,127,47,.55),transparent)}
+html.pro[data-theme="light"] .gdock{
+  background:rgba(255,255,255,.88);-webkit-backdrop-filter:saturate(1.4) blur(18px);backdrop-filter:saturate(1.4) blur(18px);
+  border:1px solid rgba(60,45,20,.10);
+  box-shadow:0 1px 2px rgba(40,28,10,.05),0 20px 40px -18px rgba(40,28,10,.35)}
+:root[data-theme="light"] .st b{color:var(--ink)}
+:root[data-theme="light"] .st:after{opacity:.18}
+
+/* গোল্ড বোতাম: ফ্ল্যাট মেটালিক, নরম গ্লো */
+:root[data-theme="light"] .btn,html.pro[data-theme="light"] .btn,html.pro[data-theme="light"] .seg .s:first-child:not(.ok){
+  background:var(--lx-grad);color:var(--lx-on-gold);border:1px solid rgba(138,100,32,.45);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 1px 2px rgba(110,74,30,.25),0 12px 20px -12px rgba(169,127,47,.7);text-shadow:none}
+:root[data-theme="light"] .tog .pl,:root[data-theme="light"] .dz .dzi,:root[data-theme="light"] .empty:before,
+html.pro[data-theme="light"] .tog .pl,html.pro[data-theme="light"] .dz .dzi,html.pro[data-theme="light"] .empty:before{
+  background:var(--lx-grad);color:var(--lx-on-gold);border:1px solid rgba(138,100,32,.4);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 1px 2px rgba(110,74,30,.22),0 10px 18px -10px rgba(169,127,47,.65)}
+:root[data-theme="light"] .gd-add,html.pro[data-theme="light"] .gd-add{
+  background:var(--lx-grad);border:1px solid rgba(138,100,32,.45);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.7),0 1px 2px rgba(110,74,30,.3),0 16px 24px -10px rgba(169,127,47,.75)}
+:root[data-theme="light"] .dact.pri,html.pro[data-theme="light"] .dact.pri{
+  border-color:rgba(138,100,32,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 1px 2px rgba(110,74,30,.22),0 16px 24px -14px rgba(169,127,47,.7)}
+
+/* সিলেক্টেড পিল ও ডক: গভীর এসপ্রেসো + শ্যাম্পেন লেখা */
+html.pro[data-theme="light"] .chip.on,html.pro[data-theme="light"] .tools .chips .chip.on,html.pro[data-theme="light"] .tb.on,
+html.pro[data-theme="light"] .rdv.on,html.pro[data-theme="light"] .rdfb.on,html.pro[data-theme="light"] .rdlb.on{
+  background:linear-gradient(180deg,#2A231A,#1B1611);color:var(--lx-gold-hi);border-color:#1B1611;
+  box-shadow:0 10px 18px -10px rgba(27,22,17,.6)}
+html.pro[data-theme="light"] .chip.on em{background:rgba(232,207,147,.18);color:var(--lx-gold-hi)}
+:root[data-theme="light"] .gd.on{color:var(--lx-gold-hi);background:linear-gradient(180deg,#2A231A,#1B1611);
+  box-shadow:0 10px 18px -10px rgba(27,22,17,.6)}
+:root[data-theme="light"] .gd.on svg{filter:none}
+:root[data-theme="light"] .tt.on{background:linear-gradient(160deg,#2A231A,#1B1611);border-color:#1B1611}
+
+/* ইনপুট/সার্চ: সাদা ফিল্ড + সোনালি ফোকাস */
+html.pro[data-theme="light"] input:not([type=file]):not([type=checkbox]):not([type=range]),html.pro[data-theme="light"] textarea,html.pro[data-theme="light"] select,
+:root[data-theme="light"] .tools .sb input,:root[data-theme="light"] input,:root[data-theme="light"] textarea{
+  background-color:#fff;border-color:rgba(60,45,20,.14);box-shadow:0 1px 2px rgba(40,28,10,.04)}
+html.pro[data-theme="light"] input:focus,html.pro[data-theme="light"] textarea:focus,:root[data-theme="light"] .tools .sb input:focus,
+:root[data-theme="light"] input:focus,:root[data-theme="light"] textarea:focus{
+  border-color:rgba(169,127,47,.8);box-shadow:0 0 0 3px rgba(169,127,47,.14)}
+:root[data-theme="light"] .tools input{border-color:rgba(60,45,20,.14);box-shadow:0 1px 2px rgba(40,28,10,.04),0 12px 24px -18px rgba(40,28,10,.3)}
+:root[data-theme="light"] .dz{border-color:rgba(169,127,47,.5);background:#FCFAF6}
+:root[data-theme="light"] .sec span{background:#fff;border:1px solid rgba(60,45,20,.10)}
+html.pro[data-theme="light"] .gh,html.pro[data-theme="light"] .seg .s{background:#fff;border:1px solid rgba(60,45,20,.12);box-shadow:0 1px 2px rgba(40,28,10,.04)}
+:root[data-theme="light"] .gh:hover{border-color:rgba(169,127,47,.6)}
+:root[data-theme="light"] .sec h3::after{box-shadow:20px 0 0 0 rgba(60,45,20,.12)}
+:root[data-theme="light"] .ct{background:rgba(169,127,47,.09);border-color:rgba(169,127,47,.30);color:#80591A}
+:root[data-theme="light"] .bar i{box-shadow:0 0 10px rgba(169,127,47,.35),inset 0 1px 0 rgba(255,255,255,.5)}
+:root[data-theme="light"] .rdwarn{background:rgba(169,127,47,.08);border-color:rgba(169,127,47,.28)}
+:root[data-theme="light"] .sheet-bd,html.pro[data-theme="light"] .sheet-bd{background:rgba(27,22,17,.45)}
+:root[data-theme="light"] ::selection{background:rgba(169,127,47,.28)}
+:root[data-theme="light"] :focus-visible{outline-color:rgba(169,127,47,.85)}
+:root[data-theme="light"] .hsec{background:#fff;border:1px solid rgba(31,107,74,.28);color:#1F6B4A;box-shadow:0 1px 2px rgba(40,28,10,.05)}
+:root[data-theme="light"] .hsec:before{box-shadow:0 0 0 3px rgba(31,107,74,.14)}
+html.pro[data-theme="light"] .gdock{background:rgba(255,255,255,.95)}
+:root[data-theme="light"] .tt.on b{color:var(--lx-gold-hi)}
+:root[data-theme="light"] .tt.on small,:root[data-theme="light"] .tt.on span:not(.ti){color:rgba(232,207,147,.8)}
+
+/* ── ১৮) থিম টগল: ছোট গোল বোতাম (হালকা ↔ গাঢ়) ── */
+.hgrp{display:inline-flex;align-items:center;gap:8px}
+.tgl{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;padding:0;cursor:pointer;position:relative;
+  -webkit-tap-highlight-color:transparent;transition:transform .18s ease,box-shadow .2s ease,border-color .2s ease}
+.tgl svg{grid-area:1/1;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:opacity .25s ease,transform .35s ease}
+.tgl:active{transform:scale(.92)}
+:root[data-theme="light"] .tgl{color:#A97F2F;background:#fff;border:1px solid rgba(169,127,47,.45);
+  box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(40,28,10,.06),0 8px 16px -10px rgba(169,127,47,.6)}
+:root[data-theme="light"] .tgl .i-sun{opacity:0;transform:rotate(-70deg) scale(.6)}
+:root[data-theme="light"] .tgl .i-moon{fill:rgba(169,127,47,.14)}
+:root:not([data-theme="light"]) .tgl{color:#EDC88F;background:linear-gradient(180deg,#262627,#18181A);border:1px solid rgba(217,165,102,.55);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 16px -8px rgba(217,165,102,.4)}
+:root:not([data-theme="light"]) .tgl .i-moon{opacity:0;transform:rotate(70deg) scale(.6)}
+:root:not([data-theme="light"]) .tgl .i-sun circle{fill:rgba(237,200,143,.16)}
+.tgl:hover{border-color:#C9A055}
+
+/* লাইব্রেরি শিরোনাম: হিরোর সাথে ২০px — সমান ছন্দ (২০ · ১২ · ১৬) */
+html .sec,html.pro .sec{margin:20px 2px 2px}
